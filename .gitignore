@@ -1,0 +1,22 @@
+# Ignore files
+.yml
+credentials.txt
+secret.key
+
+# Ignore folders
+target/
+logs/
+report/
+
+# Ignore log files
+*.log
+
+# Ignore Excel files
+*.xlsx
+
+# Ignore environment files
+.env
+
+# Ignore IDE files
+.vscode/
+.idea/

@@ -6,4 +6,4 @@ a
 JS 
 File */ // Comment a paragraph Alt+Shift+A
 
-console.log("Hello JS");
+console.log("Hi JS");

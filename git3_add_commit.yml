@@ -1,0 +1,163 @@
+##git add##
+Suppose your project structure is:
+AutomationProject/
+
+src/
+ ├── login/
+ │     ├── login.spec.ts
+ │     └── loginPage.ts
+ │
+ ├── payment/
+ │     ├── payment.spec.ts
+ │     └── paymentPage.ts
+ │
+ └── card/
+       ├── card.spec.ts
+       └── cardPage.ts
+
+pom.xml
+README.md
+
+1. Add an Entire Folder
+
+Command:
+
+git add src/login/
+
+Result:
+
+✓ login.spec.ts
+✓ loginPage.ts
+
+Only everything inside the login folder is staged.
+
+Verify:
+
+git status
+
+Output:
+
+Changes to be committed:
+
+src/login/login.spec.ts
+src/login/loginPage.ts
+2. Add One File
+
+Command:
+
+git add src/payment/payment.spec.ts
+
+Only this file is staged.
+
+✓ payment.spec.ts
+
+✗ paymentPage.ts
+✗ login.spec.ts
+✗ card.spec.ts
+3. Add Multiple Files from Different Folders
+
+Example:
+
+git add src/login/login.spec.ts src/card/card.spec.ts
+
+Result:
+
+✓ login.spec.ts
+✓ card.spec.ts
+
+Nothing else is staged.
+
+You can specify as many files as you want.
+
+4. Add Multiple Folders
+git add src/login src/payment
+
+Stages both folders.
+
+5. Add All .ts Files
+git add *.ts
+
+(Current directory only.)
+
+Or recursively:
+
+git add src/**/*.ts
+
+(Works in shells that support **.)
+
+6. Add Everything Except Ignored Files
+git add .
+
+Stages everything under the current directory except files matched by .gitignore.
+
+7. Add an Entire Project
+git add .
+
+or
+
+git add --all
+8. Interactive Add (Very Useful)
+
+Sometimes you've modified one file in multiple places but want to commit only some of the changes.
+
+git add -p
+
+Git asks:
+
+Stage this hunk [y,n,q,a,d,e,?]?
+
+This lets you stage changes piece by piece.
+
+==========================
+Git Add Cheat Sheet
+==========================
+
+1. Add Everything
+git add .
+
+2. Add One Folder
+git add <folder-name>
+
+Example:
+git add src/login/
+
+3. Add One File
+git add <file-path>
+
+Example:
+git add src/login/login.spec.ts
+
+4. Add Multiple Files
+git add <file1> <file2>
+
+Example:
+git add src/login/login.spec.ts src/card/card.spec.ts
+
+5. Add Multiple Folders
+git add <folder1> <folder2>
+
+Example:
+git add src/login src/payment
+
+6. Add All Files
+git add --all
+
+7. Interactive Add
+git add -p
+
+Easy rule to remember 🧠
+
+git rm affects the current working tree and stages the deletion for the current branch.
+
+It does not rewrite or delete old commits from another branch.
+
+Current branch → affected ✅
+Other branch's existing commits → NOT affected ❌
+Remote → NOT affected until push ❌
+
+And if you haven't committed the deletion, you can generally undo the staged deletion with:
+
+git restore --staged file1.yml
+git restore file1.yml
+
+So don't run git rm -rf . yet. In your case, first show me git status after creating the orphan branch, and I'll tell you exactly what each file means before you delete anything.
