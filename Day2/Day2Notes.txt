@@ -1,0 +1,24 @@
+Hoist --> Refer 07-scope-myPractice.js
+JavaScript moves variable and function declarations to the top of their scope (memory is reserved during the creation phase), 
+before the code is executed.
+Can access 'var' before declaration and initialization, this is called Hoist //output will be undefined
+Can access 'let' after declaration, this is called Hoist //output will be undefined
+Can access 'const' after declaration, this is called Hoist //output will be undefined
+
+Temporal Dead Zone
+Can't access 'let' before declaration, this is called TDZ
+Can access 'const' before declaration, this is called Hoist
+
+
+SCOPE refer --> 07-scope-myPractice.js
+var can do have global and function scope but no block scope
+let and const do have global, function and block scope 
+
+OPERATORS --> 08-operators-myPractice.js
+| === | Exactly the same book (same edition, same cover type) | //True (both are samedatatype and same exact value)
+| == | Same content, but maybe different cover or format (coerced into same shape for comparison) | //True (exact same value)
+
+forEach():
+function(i1) { ... } → Defines an anonymous function passed as an argument to forEach.
+forEach() itself is a method, so after the anonymous function is fully defined (with { ... }), we need a ) to close 
+the forEach() call.
